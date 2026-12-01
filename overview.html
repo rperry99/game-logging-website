@@ -10,13 +10,86 @@
     <nav>
       <div class="left">
         <p class="tagline">Game tracker</p>
-        <a href="overview.html" aria-current="page">Overview</a>
-        <a href="gamelog.html">Game Log</a>
+        <a href="overview.html">Overview</a>
+        <a href="gamelog.html" aria-current="page">Game Log</a>
       </div>
       <div class="right">
         <div class="addGame">+ Add game</div>
       </div>
     </nav>
+
+    <!-- Add Game Form Overlay -->
+    <div class="addFormOverlay hidden"></div>
+
+    <!-- Add Game Form -->
+    <div class="addGameForm hidden">
+      <div class="hero">
+        <div class="title">Add game</div>
+        <div class="closeBtn"></div>
+      </div>
+      <form action="">
+        <div class="formInput formInput__title">
+          <label for="gameTitle">Game title</label>
+          <input type="text" name="gameTitle" id="gameTitle" />
+        </div>
+        <div class="formInput formInput__platform">
+          <label for="platform">Platform played on</label>
+          <input type="dropdown" name="platform" id="platform" />
+        </div>
+        <div class="formInput formInput__completion">
+          <label for="completion">Completion status</label>
+          <select id="completion" name="completion" required>
+            <option value="" disabled selected></option>
+            <option value="playing">Playing</option>
+            <option value="story-beaten">Story Beaten</option>
+            <option value="100-percent">100% Completed</option>
+            <option value="dnf">Did Not Finish</option>
+          </select>
+        </div>
+        <div class="formInput formInput__dateStarted">
+          <label for="dateStarted">Date started</label>
+          <input type="date" name="dateStarted" id="dateStarted" />
+        </div>
+        <div class="formInput formInput__dateFinished">
+          <label for="dateFinished">Date finished</label>
+          <input type="date" name="dateFinished" id="dateFinished" />
+        </div>
+        <div class="formInput formInput__rating">
+          <fieldset class="formInput formInput__rating">
+            <legend>Rating</legend>
+
+            <div class="ratingStars">
+              <button type="button" data-star="1" aria-label="Rate 1 out of 5">
+                ☆
+              </button>
+              <button type="button" data-star="2" aria-label="Rate 2 out of 5">
+                ☆
+              </button>
+              <button type="button" data-star="3" aria-label="Rate 3 out of 5">
+                ☆
+              </button>
+              <button type="button" data-star="4" aria-label="Rate 4 out of 5">
+                ☆
+              </button>
+              <button type="button" data-star="5" aria-label="Rate 5 out of 5">
+                ☆
+              </button>
+            </div>
+
+            <input type="hidden" name="rating" id="rating" />
+          </fieldset>
+        </div>
+        <div class="formInput formInput__thoughts">
+          <label for="thoughts">Thoughts</label>
+          <textarea id="thoughts" name="thoughts" rows="4"></textarea>
+        </div>
+        <div class="submits">
+          <button class="btn_cancel">Cancel</button>
+          <button class="btn_submit">Submit</button>
+        </div>
+      </form>
+    </div>
+
     <script src="app.js"></script>
   </body>
 </html>

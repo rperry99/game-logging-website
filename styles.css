@@ -205,6 +205,12 @@ nav .addGame {
   cursor: pointer;
 }
 
+@media (max-width: 640px) {
+  .addGameForm {
+    width: 90%;
+  }
+}
+
 /****************************/
 /*********** Form ***********/
 /****************************/
@@ -321,7 +327,7 @@ nav .addGame {
   padding: 5px 20px;
 }
 
-@media (max-width: var(--breakpoint-mobile)) {
+@media (max-width: 640px) {
   .addGameForm form {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
