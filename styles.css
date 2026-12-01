@@ -10,8 +10,22 @@
 :root {
   --breakpoint-mobile: 640px;
   --color-background: #121214;
+  --color-background-light: color-mix(
+    in srgb,
+    var(--color-background) 85%,
+    white
+  );
+  --color-background-dark: color-mix(
+    in srgb,
+    var(--color-background) 85%,
+    black
+  );
   --color-text: #f4f4f5;
+  --color-text-light: color-mix(in srgb, var(--color-text) 85%, white);
+  --color-text-dark: color-mix(in srgb, var(--color-text) 85%, black);
   --color-accent: #a78bfa;
+  --color-accent-light: color-mix(in srgb, var(--color-accent) 85%, white);
+  --color-accent-dark: color-mix(in srgb, var(--color-accent) 85%, black);
   --fontFamily-display: "Audiowide", sans-serif;
   --fontFamily-copy: "Raleway", sans-serif;
   --radius-card: 12px;
@@ -39,7 +53,7 @@ body {
 /******************************/
 nav {
   --nav-padding-y: 15px;
-  padding: var(--nav-padding-y) 20px;
+  padding: var(--nav-padding-y) 120px;
   font-family: var(--fontFamily-copy);
   display: flex;
   justify-content: space-between;
@@ -126,5 +140,198 @@ nav .addGame {
     z-index: 10;
     min-height: 44px;
     padding: 10px 16px;
+  }
+}
+
+/************************************/
+/********* Add Form Overlay *********/
+/************************************/
+.addFormOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(1.5px);
+  z-index: 5;
+}
+
+/*****************************************/
+/********* Class to Hide Content *********/
+/*****************************************/
+.hidden {
+  display: none;
+}
+
+/****************************/
+/********* Add Form *********/
+/****************************/
+.addGameForm {
+  z-index: 6;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--fontFamily-copy);
+  border: solid 1px rgba(255, 255, 255, 40%);
+  border-radius: var(--radius-card);
+  width: 20%;
+  padding: 15px;
+  background: var(--color-background-light);
+}
+
+.addGameForm .hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.addGameForm .hero .title {
+  font-family: var(--fontFamily-display);
+}
+
+.addGameForm .hero .title::after {
+  content: ".";
+  color: var(--color-accent);
+  line-height: 0;
+}
+
+.addGameForm .hero .closeBtn {
+  background: url(img/closeIcon.png);
+  height: 15px;
+  width: 15px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+/****************************/
+/*********** Form ***********/
+/****************************/
+.addGameForm form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "gameTitle gameTitle"
+    "platform  completion"
+    "dateStarted dateFinished"
+    "rating rating"
+    "thoughts thoughts"
+    "submits submits";
+  gap: 10px;
+}
+
+.formInput__title {
+  grid-area: gameTitle;
+}
+.formInput__platform {
+  grid-area: platform;
+}
+.formInput__completion {
+  grid-area: completion;
+}
+.formInput__dateStarted {
+  grid-area: dateStarted;
+}
+.formInput__dateFinished {
+  grid-area: dateFinished;
+}
+.formInput__rating {
+  grid-area: rating;
+}
+.formInput__thoughts {
+  grid-area: thoughts;
+}
+.submits {
+  grid-area: submits;
+}
+
+.addGameForm form .formInput {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.addGameForm form .formInput label,
+.addGameForm form .formInput fieldset legend {
+  font-size: 0.8em;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+
+.addGameForm form .formInput fieldset {
+  border: 0;
+}
+
+.addGameForm form .formInput input,
+.addGameForm form .formInput textarea,
+.addGameForm form .formInput select {
+  border: none;
+  background: var(--color-background);
+  border-radius: 5px;
+  padding: 8px 15px;
+  color: var(--color-text-dark);
+}
+
+.addGameForm input[type="date"],
+.addGameForm input[type="time"],
+.addGameForm input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+.ratingStars {
+  display: flex;
+  gap: 4px;
+}
+
+.ratingStars button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: 2rem / 1 monospace;
+  cursor: pointer;
+}
+
+.ratingStars button::after {
+  content: "★";
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--fill, 0%)) 0 0);
+}
+
+.addGameForm form .submits {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.addGameForm form .submits button {
+  background: var(--color-background);
+  color: var(--color-text);
+  padding: 5px 10px;
+  border: solid 1px rgba(255, 255, 255, 40%);
+  border-radius: 5px;
+}
+
+.addGameForm form .submits .btn_submit {
+  background: var(--color-accent);
+  font-weight: bold;
+  border: none;
+  padding: 5px 20px;
+}
+
+@media (max-width: var(--breakpoint-mobile)) {
+  .addGameForm form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "gameTitle"
+      "platform"
+      "completion"
+      "dateStarted"
+      "dateFinished"
+      "rating"
+      "thoughts"
+      "submits";
   }
 }
