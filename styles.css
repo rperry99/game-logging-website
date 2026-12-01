@@ -1,0 +1,130 @@
+/*******************************/
+/************ Fonts ************/
+/*******************************/
+/* Audiowide, Raleway */
+@import url("https://fonts.googleapis.com/css2?family=Audiowide&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+
+/*******************************/
+/********** Variables **********/
+/*******************************/
+:root {
+  --breakpoint-mobile: 640px;
+  --color-background: #121214;
+  --color-text: #f4f4f5;
+  --color-accent: #a78bfa;
+  --fontFamily-display: "Audiowide", sans-serif;
+  --fontFamily-copy: "Raleway", sans-serif;
+  --radius-card: 12px;
+}
+
+/******************************/
+/******** Styles Reset ********/
+/******************************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/******************************/
+/******** Basic Styles ********/
+/******************************/
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+/******************************/
+/********* Navigation *********/
+/******************************/
+nav {
+  --nav-padding-y: 15px;
+  padding: var(--nav-padding-y) 20px;
+  font-family: var(--fontFamily-copy);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: solid 1px rgba(255, 255, 255, 20%);
+}
+
+nav .left {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 20px;
+  align-self: stretch;
+  margin-block: calc(-1 * var(--nav-padding-y));
+}
+
+nav .tagline {
+  font-family: var(--fontFamily-display);
+  font-size: 20px;
+}
+
+nav .tagline::after {
+  content: ".";
+  color: var(--color-accent);
+  font-size: 1.5em;
+  line-height: 0;
+}
+
+nav .left a,
+nav .left a:hover,
+nav .left a:active,
+nav .left a:visited {
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+nav .left a {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+nav a[aria-current="page"] {
+  opacity: 1;
+}
+
+nav .left a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+nav .addGame {
+  cursor: pointer;
+  background: var(--color-accent);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-weight: bold;
+}
+
+@media (max-width: 640px) {
+  nav {
+    border: none;
+    padding: 30px 20px;
+  }
+  nav .left {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  nav .left > a:first-of-type {
+    margin-left: auto;
+  }
+
+  nav .addGame {
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 10;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+}
